@@ -2,7 +2,12 @@
 
 ## Contents
 - [[Introduction]]
-- [[Getting Started]]
+- [[Usage]]
+  -  [[Basic Usage]]
+  -  [[Advanced Usage]]
 - [[Architecture]]
+  - [[jodag-core]]
+  - [[jodag-spring]]
 - [[API Docs]]
 - [[Guides]]
+- [[Contributing]]

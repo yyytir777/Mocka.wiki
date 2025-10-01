@@ -1,5 +1,5 @@
 ## Contents
-- [[Introduction]]
+- [[Home]]
 - [[Usage]]
   -  [[Basic Usage]]
   -  [[Advanced Usage]]

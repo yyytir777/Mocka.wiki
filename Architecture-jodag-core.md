@@ -1,1 +1,1 @@
-# Architecture-jodag-core
+# jodag-core

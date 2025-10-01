@@ -1,1 +1,1 @@
-# Architecture-jodag-spring
+# jodag-spring

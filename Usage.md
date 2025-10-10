@@ -107,14 +107,15 @@ GeneratorFactory.putGenerator(registrable);
 Generator<String> generator = GeneratorFactory.getGenerator("test");
 ```
 
-Additionally, all the built-in generators mentioned above can be accessed directly through static factory methods in GeneratorFactory.
+Additionally, all the built-in generators mentioned above can be accessed directly through instance methods in GeneratorFactory.
 Each generator can be obtained using an as~ prefixed method for convenience.
 
 For example:
 ```java
-StringGenerator generator = GeneratorFactory.asString(); // returns StringGenerator
-EmailGenerator generator = GeneratorFactory.asEmail(); // returns EmailGenerator
-BigIntegerGenerator generator = GeneratorFactory.asBigInteger(); // returns BigIntegerGenerator
+GeneratorFactory generatorFactory = new GeneratorFactory();
+StringGenerator generator = generatorFactory.asString(); // returns StringGenerator
+EmailGenerator generator = generatorFactory.asEmail(); // returns EmailGenerator
+BigIntegerGenerator generator = generatorFactory.asBigInteger(); // returns BigIntegerGenerator
 ```
 
 This allows quick and type-safe access to the most commonly used generators without manually registering them.

@@ -6,6 +6,23 @@ The Spring Module provides the foundation of Entity Instantiator —
 responsible for generating entity instances within the Spring Framework.
 
 
+### Configuration (application.yaml)
+Entity Instantiator Spring can be configured through your Spring application’s application.yaml or application.properties file.
+
+Below is an example configuration:
+```yaml
+entity-instantiator:
+  orm:
+    orm-type: mybatis, hibernate # ORM types to enable (available multiple select)
+    association-size: 5 # number of elements to generate for collection associations
+```
+
+| Property Key	                            | Type          | Description                                                                         |
+|------------------------------------------|---------------|-------------------------------------------------------------------------------------|
+| entity-instantiator.orm.orm-type         | List<ORMType> | Specifies which ORM(s) to use (HIBERNATE, MYBATIS)                                  |
+| entity-instantiator.orm.association-size | Integer  	    | Defines how many elements are generated for entity associations such as List<Child> |
+
+
 ### EnableEntityInstantiator
 After importing the library, you must add the annotation `@EnableEntityInstantiator` to your Spring Configuration class.
 This annotation automatically configures the base package for scanning entity classes, enabling automatic entity instance generation.
@@ -23,7 +40,9 @@ public class EntityInstantiatorSpringApplication {
 
 
 ### EntityGenerator
-스프링 모듈에서는 EntityGenerator라는 Generator가 있습니다. 엔티티의 연관관계와, 사용하는 ORM에 따라 생성 전략이 달라지기 때문입니다.
+In the Spring module, there is extended generator called EntityGenerator.
+Its generation strategy varies depending on the entity’s relationships and the ORM framework in use.
+
 
 | Method                                          | Return Type | Description                                                                                |
 |-------------------------------------------------|-------------|--------------------------------------------------------------------------------------------|
@@ -213,6 +232,7 @@ wonjae4,exmaple@example.com4,tel4
 wonjae5,exmaple@example.com5,tel5
 ```
 
+
 #### JSON
 JSON files should start directly with an array (no root object is needed),
 since the mapped entity type is already known.
@@ -246,6 +266,7 @@ since the mapped entity type is already known.
 ]
 ```
  
+
 #### XML
 Due to XML’s structural rules, a root tag and entity tags must be provided.
 The root tag must be named entityInstantiator, otherwise parsing will fail.
@@ -280,6 +301,7 @@ The root tag must be named entityInstantiator, otherwise parsing will fail.
 </entityInstantiator>
 ```
 
+
 #### YAML
 Like JSON, YAML files begin directly with a list of records.
 The entity type does not need to be specified since it is inferred from the class annotation.
@@ -300,10 +322,7 @@ The entity type does not need to be specified since it is inferred from the clas
   email: exmaple@example.com5
   tel: tel5
 ```
-name,email,temp
-wonjae,wonjae@example.com,3
-asdf,asdf,4
-qwer,qwer,5
+
 
 ### XLSX
 | name    | email                | tel  |

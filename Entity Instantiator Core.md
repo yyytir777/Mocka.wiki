@@ -9,7 +9,7 @@ responsible for generating primitive, numeric, datetime, and custom data types t
 ### GeneratorFactory
 `GeneratorFactory` is the main entry point for retrieving built-in generators.
 - Instance methods (as~) are provided for quickly obtaining commonly used data generators.
-  - Static methods are provided for register and clear Generators. 
+- Static methods are provided for register and clear Generators. 
 
     
 #### Instance Factory Methods

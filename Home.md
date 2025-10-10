@@ -34,4 +34,4 @@ Please visit the GitHub Pages for detailed usage of each module.
 ### Notes
 - Requires Java 17 +
 - Works with Spring Boot 3.x (for entity-instantiator-spring)
-- Check [**Usage**](Usage.md) for examples.
+- Check [**Usage**](https://github.com/yyytir777/EntityInstantiator/wiki/Usage) for examples.

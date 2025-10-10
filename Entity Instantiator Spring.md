@@ -6,6 +6,23 @@ The Spring Module provides the foundation of Entity Instantiator —
 responsible for generating entity instances within the Spring Framework.
 
 
+### Configuration (application.yaml)
+Entity Instantiator Spring can be configured through your Spring application’s application.yaml or application.properties file.
+
+Below is an example configuration:
+```yaml
+entity-instantiator:
+  orm:
+    orm-type: mybatis, hibernate # ORM types to enable (available multiple select)
+    association-size: 5 # number of elements to generate for collection associations
+```
+
+| Property Key	                            | Type          | Description                                                                         |
+|------------------------------------------|---------------|-------------------------------------------------------------------------------------|
+| entity-instantiator.orm.orm-type         | List<ORMType> | Specifies which ORM(s) to use (HIBERNATE, MYBATIS)                                  |
+| entity-instantiator.orm.association-size | Integer  	    | Defines how many elements are generated for entity associations such as List<Child> |
+
+
 ### EnableEntityInstantiator
 After importing the library, you must add the annotation `@EnableEntityInstantiator` to your Spring Configuration class.
 This annotation automatically configures the base package for scanning entity classes, enabling automatic entity instance generation.

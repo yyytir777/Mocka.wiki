@@ -1,8 +1,8 @@
 ## Contents
 - [[Home]]
 - [[Usage]]
-  -  [[Basic Usage]]
-  -  [[Advanced Usage]]
+- [[Entity Instantiator Core]]
+- [[Entity Instantiator Spring]]
 - [[Architecture]]
   - [[jodag-core]]
   - [[jodag-spring]]

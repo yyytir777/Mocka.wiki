@@ -13,12 +13,12 @@ Note that `entity-instantiator-spring` depends on `entity-instantiator-core`, so
   <dependency>
     <groupId>io.github.yyytir777</groupId>
     <artifactId>entity-instantiator-core</artifactId>
-    <version>0.0.4</version>
+    <version>1.0.0</version>
   </dependency>
   <dependency>
     <groupId>io.github.yyytir777</groupId>
     <artifactId>entity-instantiator-spring</artifactId>
-    <version>0.0.4</version>
+    <version>1.0.0</version>
   </dependency>
 </dependencies>
 ```
@@ -26,8 +26,8 @@ Note that `entity-instantiator-spring` depends on `entity-instantiator-core`, so
 ### Gradle
 ```groovy
 dependencies {
-    implementation "io.github.yyytir777:entity-instantiator-core:0.0.4"
-    implementation "io.github.yyytir777:entity-instantiator-spring:0.0.4"
+    implementation "io.github.yyytir777:entity-instantiator-core:1.0.0"
+    implementation "io.github.yyytir777:entity-instantiator-spring:1.0.0"
 }
 ```
 

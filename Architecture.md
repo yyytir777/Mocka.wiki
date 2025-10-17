@@ -21,7 +21,6 @@ The key considerations in developing this project were:
 Provides the essential functionality for entity generation and data generators.  
 It is framework-agnostic and can be used independently without Spring.
 
----
 
 ### [Entity Instantiator Spring Architecture](https://github.com/yyytir777/EntityInstantiator/wiki/Spring-Architecture)
 > Spring integration module  

@@ -1,23 +1,23 @@
-## Import the Entity Instantiator Library 
-[![Maven Central - Entity Instantiator Core](https://img.shields.io/maven-central/v/io.github.yyytir777/jodag-core.svg?label=Maven%20Central%20-%20Entity%20Instantiator%20Core&color=brightgreen)](https://central.sonatype.com/artifact/io.github.yyytir777/entity-instantiator-core)
-[![Maven Central - Entity Instantiator Spring](https://img.shields.io/maven-central/v/io.github.yyytir777/jodag-core.svg?label=Maven%20Central%20-%20Entity%20Instantiator%20Spring&color=brightgreen)](https://central.sonatype.com/artifact/io.github.yyytir777/entity-instantiator-spring)
+## Import the Mocka Library 
+[![Maven Central - Mocka Core](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka.svg?label=Maven%20Central%20-%20Mocka%20Core&color=brightgreen)](https://central.sonatype.com/artifact/io.github.yyytir777/mocka-core)
+[![Maven Central - Mocka Spring](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka.svg?label=Maven%20Central%20-%20Mocka%20Spring&color=brightgreen)](https://central.sonatype.com/artifact/io.github.yyytir777/mocka-spring)
 
-This page explains how to use **Entity Instantiator** to your project.
+This page explains how to use **Mocka** to your project.
 You can use it with **Gradle** or **Maven**.
 
-Note that `entity-instantiator-spring` depends on `entity-instantiator-core`, so you must include both modules when using the Spring integration.
+Note that `mocka-spring` depends on `mocka-core`, so you must include both modules when using the Spring integration.
 
 ### Maven
 ```xml
 <dependencies>
   <dependency>
     <groupId>io.github.yyytir777</groupId>
-    <artifactId>entity-instantiator-core</artifactId>
+    <artifactId>mocka-core</artifactId>
     <version>1.0.0</version>
   </dependency>
   <dependency>
     <groupId>io.github.yyytir777</groupId>
-    <artifactId>entity-instantiator-spring</artifactId>
+    <artifactId>mocka-spring</artifactId>
     <version>1.0.0</version>
   </dependency>
 </dependencies>
@@ -26,22 +26,22 @@ Note that `entity-instantiator-spring` depends on `entity-instantiator-core`, so
 ### Gradle
 ```groovy
 dependencies {
-    implementation "io.github.yyytir777:entity-instantiator-core:1.0.0"
-    implementation "io.github.yyytir777:entity-instantiator-spring:1.0.0"
+    implementation "io.github.yyytir777:mocka-core:1.0.0"
+    implementation "io.github.yyytir777:mocka-spring:1.0.0"
 }
 ```
 
-### @EnableEntityInstantiator
-After importing the library, you must add the annotation `@EnableEntityInstantiator` to your Spring Configuration class.
+### @EnableMocka
+After importing the library, you must add the annotation `@EnableMocka` to your Spring Configuration class.
 This annotation automatically configures the base package for scanning entity classes, enabling automatic entity instance generation.
 
 ```java
-@EnableEntityInstantiator
+@EnableMocka
 @SpringBootApplication
-public class EntityInstantiatorSpringApplication {
+public class MockaSpringApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(EntityInstantiatorSpringApplication.class, args);
+        SpringApplication.run(MockaSpringApplication.class, args);
     }
 }
 ```
@@ -120,24 +120,24 @@ BigIntegerGenerator generator = generatorFactory.asBigInteger(); // returns BigI
 
 This allows quick and type-safe access to the most commonly used generators without manually registering them.
 
-For a complete list of available generator methods, refer to the Entity Instantiator Core documentation page.
+For a complete list of available generator methods, refer to the Mocka Core documentation page.
 
 ## Generate Entity Instance In Spring Module
 All entity instances are generated using the get() method of the EntityGenerator implementation.
 The core module provides generators for every data type supported by ORM frameworks.
 
-Entity Instantiator automatically detects the ORM framework (Hibernate or MyBatis)
+Mocka automatically detects the ORM framework (Hibernate or MyBatis)
 and performs the appropriate entity scanning.
 If you want to explicitly specify which ORM to use, configure it as follows:
 ```yaml
-entity-instantiator:
+mocka:
   orm:
     orm-type: hibernate
 ```
 
 You can also specify multiple ORMs:
 ```yaml
-entity-instantiator:
+mocka:
   orm:
     orm-type: hibernate, mybatis
 ```
@@ -146,7 +146,7 @@ entity-instantiator:
 Entity generators are retrieved via the SpringGeneratorFactory,
 which is registered as a Spring bean. You can inject it into your own Spring beans or tests.
 ```java
-public class EntityInstantiatorTest {
+public class MockaTest {
 
     @Autowired SpringGeneratorFactory springGeneratorFactory;
 

@@ -1,39 +1,39 @@
-## Spring Module of Entity Instantiator
+## Spring Module of Mocka
 
-![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/entity-instantiator-spring)
+![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-spring)
 
-The Spring Module provides the foundation of Entity Instantiator — 
+The Spring Module provides the foundation of Mocka — 
 responsible for generating entity instances within the Spring Framework.
 
 
 ### Configuration (application.yaml)
-Entity Instantiator Spring can be configured through your Spring application’s application.yaml or application.properties file.
+Mocka Spring can be configured through your Spring application’s application.yaml or application.properties file.
 
 Below is an example configuration:
 ```yaml
-entity-instantiator:
+mocka:
   orm:
     orm-type: mybatis, hibernate # ORM types to enable (available multiple select)
     association-size: 5 # number of elements to generate for collection associations
 ```
 
-| Property Key	                            | Type          | Description                                                                         |
-|------------------------------------------|---------------|-------------------------------------------------------------------------------------|
-| entity-instantiator.orm.orm-type         | List<ORMType> | Specifies which ORM(s) to use (HIBERNATE, MYBATIS)                                  |
-| entity-instantiator.orm.association-size | Integer  	    | Defines how many elements are generated for entity associations such as List<Child> |
+| Property Key	              | Type            | Description                                                                         |
+|----------------------------|-----------------|-------------------------------------------------------------------------------------|
+| mocka.orm.orm-type         | List<ORMType>   | Specifies which ORM(s) to use (HIBERNATE, MYBATIS)                                  |
+| mocka.orm.association-size | Integer  	      | Defines how many elements are generated for entity associations such as List<Child> |
 
 
-### EnableEntityInstantiator
-After importing the library, you must add the annotation `@EnableEntityInstantiator` to your Spring Configuration class.
+### EnableMocka
+After importing the library, you must add the annotation `@EnableMocka` to your Spring Configuration class.
 This annotation automatically configures the base package for scanning entity classes, enabling automatic entity instance generation.
 
 ```java
-@EnableEntityInstantiator
+@EnableMocka
 @SpringBootApplication
-public class EntityInstantiatorSpringApplication {
+public class MockaSpringApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(EntityInstantiatorSpringApplication.class, args);
+        SpringApplication.run(MockaSpringApplication.class, args);
     }
 }
 ```
@@ -69,7 +69,7 @@ Its generation strategy varies depending on the entity’s relationships and the
 ### GeneratorType
 When generating entity instances, you can specify the GenerateType to control how associated entities are created.
 
-![GenerateType.png](https://github.com/yyytir777/entityinstantiator/wiki/images/GenerateType.png)
+![GenerateType.png](https://github.com/yyytir777/Mocka/wiki/images/GenerateType.png)
 
 In the diagram above, entity A and B have a 1:N relationship, and B and C also have a 1:N relationship.
 Let’s use this to explain each GenerateType strategy.
@@ -86,7 +86,7 @@ B b = generator.get(GenerateType.SELF);
 ```
 If you generate entity B with `GenerateType.SELF`, only B will be created; associated entities will not be generated.
 
-![GenerateType SELF.png](https://github.com/yyytir777/entityinstantiator/wiki/images/GenerateType%20SELF.png)
+![GenerateType SELF.png](https://github.com/yyytir777/Mocka/wiki/images/GenerateType%20SELF.png)
 
 ---
 
@@ -99,7 +99,7 @@ B b = generator.get(GenerateType.CHILD);
 ```
 If you generate entity B with `GenerateType.CHILD`, both B and its child entity C will be created.
 
-![GenerateType CHILD.png](https://github.com/yyytir777/entityinstantiator/wiki/images/GenerateType%20CHILD.png)
+![GenerateType CHILD.png](https://github.com/yyytir777/Mocka/wiki/images/GenerateType%20CHILD.png)
 
 ---
 
@@ -112,7 +112,7 @@ A a = generator.get(GenerateType.CHILDREN);
 ```
 If you generate entity A with `GenerateType.CHILDREN`, entities A, B, and C will all be created recursively.
 
-![GenerateType CHILDREN.png](https://github.com/yyytir777/entityinstantiator/wiki/images/GenerateType%20CHILDREN.png)
+![GenerateType CHILDREN.png](https://github.com/yyytir777/Mocka/wiki/images/GenerateType%20CHILDREN.png)
 
 ---
 
@@ -125,7 +125,7 @@ B b = generator.get(GenerateType.PARENT);
 ```
 If you generate entity B with `GenerateType.PARENT`, both B and its parent entity A will be created.
 
-![GenerateType PARENT.png](https://github.com/yyytir777/entityinstantiator/wiki/images/GenerateType%20PARENT.png)
+![GenerateType PARENT.png](https://github.com/yyytir777/Mocka/wiki/images/GenerateType%20PARENT.png)
 
 ---
 
@@ -138,7 +138,7 @@ C c = generator.get(GenerateType.PARENTS);
 ```
 If you generate entity C with `GenerateType.PARENTS`, entities C, B, and A will all be created recursively.
 
-![GenerateType PARENTS.png](https://github.com/yyytir777/entityinstantiator/wiki/images/GenerateType%20PARENTS.png)
+![GenerateType PARENTS.png](https://github.com/yyytir777/Mocka/wiki/images/GenerateType%20PARENTS.png)
 
 ---
 
@@ -151,7 +151,7 @@ B b = generator.get(GenerateType.ALL);
 ```
 If you generate entity B with `GenerateType.ALL`, entities A, B, and C will all be created together.
 
-![GenerateType ALL.png](https://github.com/yyytir777/entityinstantiator/wiki/images/GenerateType%20ALL.png)
+![GenerateType ALL.png](https://github.com/yyytir777/Mocka/wiki/images/GenerateType%20ALL.png)
 
 
 ### ValueSource
@@ -269,10 +269,10 @@ since the mapped entity type is already known.
 
 #### XML
 Due to XML’s structural rules, a root tag and entity tags must be provided.
-The root tag must be named entityInstantiator, otherwise parsing will fail.
+The root tag must be named mocka, otherwise parsing will fail.
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<entityInstantiator>
+<mocka>
     <Member>
         <name>wonjae1</name>
         <email>exmaple@example.com1</email>
@@ -298,7 +298,7 @@ The root tag must be named entityInstantiator, otherwise parsing will fail.
         <email>exmaple@example.com5</email>
         <tel>tel5</tel>
     </Member>
-</entityInstantiator>
+</mocka>
 ```
 
 

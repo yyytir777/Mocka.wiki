@@ -1,23 +1,23 @@
-## Entity Instantiator - Easily Generate Entity Instances
+## Mocka - Easily Generate Entity Instances
 
-The Entity Instantiator project is a Java-based library designed to automatically generate ORM entity instances.
+The Mocka project is a Java-based library designed to automatically generate ORM entity instances.
 
 
 ### Introduction
-**Entity Instantiator** provides automatic entity instance generation for testing, simulation, and data population.
+**Mocka** provides automatic entity instance generation for testing, simulation, and data population.
 Instead of manually preparing dummy data, it generates realistic and constraint-aware data across various types.
 
 
 This project consists of two modules:
-- **Entity Instantiator Core** – generates field values when instantiating entities.
-- **Entity Instantiator Spring** – handles the logic for generating entity instances.
+- **Mocka Core** – generates field values when instantiating entities.
+- **Mocka Spring** – handles the logic for generating entity instances.
 
 Please visit the GitHub Pages for detailed usage of each module.
 
-| module                         | version                                                                                                         | Github Page                                                 |
-|--------------------------------|-----------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------|
-| **Entity Instantiator Core**   | ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/entity-instantiator-core)   | [**Core Github Page**](Entity%20Instantiator%20Core.md)     |
-| **Entity Instantiator Spring** | ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/entity-instantiator-spring) | [**Spring Github Page**](Entity%20Instantiator%20Spring.md) |
+| module            | version                                                                                               | Github Page                                    |
+|-------------------|-------------------------------------------------------------------------------------------------------|------------------------------------------------|
+| **Mocka Core**    | ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-core)       | [**Core Github Page**](Mocka%20Core)           |
+| **Mocka Spring**  | ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-spring)     | [**Spring Github Page**](Mocka%20Spring)       |
 
 
 ### Key Features
@@ -33,5 +33,5 @@ Please visit the GitHub Pages for detailed usage of each module.
 
 ### Notes
 - Requires Java 17 +
-- Works with Spring Boot 3.x (for entity-instantiator-spring)
-- Check [**Usage**](https://github.com/yyytir777/EntityInstantiator/wiki/Usage) for examples.
+- Works with Spring Boot 3.x (for mocka-spring)
+- Check [**Usage**](https://github.com/yyytir777/Mocka/wiki/Usage) for examples.

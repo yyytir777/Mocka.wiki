@@ -1,8 +1,8 @@
 ## Contents
 - [[Home]]
 - [[Usage]]
-- [[Entity Instantiator Core]]
-- [[Entity Instantiator Spring]]
+- [[Mocka Core]]
+- [[Mocka Spring]]
 - [[Architecture]]
   - [[Core Architecture]]
   - [[Spring Architecture]]

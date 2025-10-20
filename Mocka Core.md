@@ -1,8 +1,8 @@
-## Core Module of Entity Instantiator
+## Core Module of Mocka
 
-![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/entity-instantiator-core)
+![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-core)
 
-The Core Module provides the foundation of Entity Instantiator —
+The Core Module provides the foundation of Mocka —
 responsible for generating primitive, numeric, datetime, and custom data types through the GeneratorFactory.
 
 

@@ -19,13 +19,13 @@ The overall workflow of the `Mocka` project is as follows.
 
 ## Module Architecture
 
-### [Mocka Core Architecture](Core%20Architecture.md)
+### [Mocka Core Architecture](https://github.com/yyytir777/Mocka/wiki/Core-Architecture)
 > Core library module  
 Provides the essential functionality for entity generation and data generators.  
 It is framework-agnostic and can be used independently without Spring.
 
 
-### [Mocka Spring Architecture](Spring%20Architecture.md)
+### [Mocka Spring Architecture](https://github.com/yyytir777/Mocka/wiki/Spring-Architecture)
 > Spring integration module  
 Depends on `Mocka Core` for functionality.
 Provides entity auto-generation and injection features within a Spring environment.

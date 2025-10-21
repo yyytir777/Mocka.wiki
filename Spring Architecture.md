@@ -81,7 +81,7 @@ public interface ORMLoader {
 
 - `ORMLoader` is responsible for the internal logic of scanning domain model.
 - When the application starts, the `ORMLoader` performs a scan based on the ORM framework specified in `application.yaml` (or the default ORM if not specified).  
-  It analyzes the detected entity classes and outputs logs summarizing the scan results.
+- It analyzes the detected entity classes and outputs logs summarizing the scan results.
 
 ```text
 2025-10-21T17:23:59.218+09:00  INFO 10315 --- [           main] m.g.orm.hibernate.HibernateLoader        : Finished scanning entity classes in 7ms. Add 35 entities in SpringGeneratorFactory

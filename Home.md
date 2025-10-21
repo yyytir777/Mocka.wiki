@@ -14,10 +14,10 @@ This project consists of two modules:
 
 Please visit the GitHub Pages for detailed usage of each module.
 
-| module            | version                                                                                             | Github Page                                   |
-|-------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------|
-| **Mocka Core**    | ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-core)     | [**Core Github Page**](Mocka%20Core.md)       |
-| **Mocka Spring**  | ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-spring)   | [**Spring Github Page**](Mocka%20Spring.md)   |
+| module            | version                                                                                             | Github Page                                                                     |
+|-------------------|-----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
+| **Mocka Core**    | ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-core)     | [**Core Github Page**](https://github.com/yyytir777/Mocka/wiki/Mocka-Core)      |
+| **Mocka Spring**  | ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-spring)   | [**Spring Github Page**](https://github.com/yyytir777/Mocka/wiki/Mocka-Spring)  |
 
 
 ### Key Features

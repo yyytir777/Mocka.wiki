@@ -1,6 +1,7 @@
 ## Import the Mocka Library 
-[![Maven Central - Mocka Core](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka.svg?label=Maven%20Central%20-%20Mocka%20Core&color=brightgreen)](https://central.sonatype.com/artifact/io.github.yyytir777/mocka-core)
-[![Maven Central - Mocka Spring](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka.svg?label=Maven%20Central%20-%20Mocka%20Spring&color=brightgreen)](https://central.sonatype.com/artifact/io.github.yyytir777/mocka-spring)
+
+![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-core)
+![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-spring)
 
 This page explains how to use **Mocka** to your project.
 You can use it with **Gradle** or **Maven**.
@@ -13,12 +14,12 @@ Note that `mocka-spring` depends on `mocka-core`, so you must include both modul
   <dependency>
     <groupId>io.github.yyytir777</groupId>
     <artifactId>mocka-core</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
   </dependency>
   <dependency>
     <groupId>io.github.yyytir777</groupId>
     <artifactId>mocka-spring</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
   </dependency>
 </dependencies>
 ```
@@ -26,8 +27,8 @@ Note that `mocka-spring` depends on `mocka-core`, so you must include both modul
 ### Gradle
 ```groovy
 dependencies {
-    implementation "io.github.yyytir777:mocka-core:1.0.0"
-    implementation "io.github.yyytir777:mocka-spring:1.0.0"
+    implementation "io.github.yyytir777:mocka-core:1.1.0"
+    implementation "io.github.yyytir777:mocka-spring:1.1.0"
 }
 ```
 

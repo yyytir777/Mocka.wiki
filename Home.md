@@ -1,11 +1,11 @@
 ## Mocka - Easily Generate Entity Instances
 
-The Mocka project is a Java-based library designed to automatically generate ORM entity instances.
+The Mocka project is a Spring-based library designed to automatically generate ORM Entity instances with random field.
 
 
 ### Introduction
 **Mocka** provides automatic entity instance generation for testing, simulation, and data population.
-Instead of manually preparing dummy data, it generates realistic and constraint-aware data across various types.
+Instead of manually preparing dummy data, it generates random-field data across various types.
 
 
 This project consists of two modules:
@@ -14,17 +14,17 @@ This project consists of two modules:
 
 Please visit the GitHub Pages for detailed usage of each module.
 
-| module            | version                                                                                               | Github Page                                    |
-|-------------------|-------------------------------------------------------------------------------------------------------|------------------------------------------------|
-| **Mocka Core**    | ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-core)       | [**Core Github Page**](Mocka%20Core)           |
-| **Mocka Spring**  | ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-spring)     | [**Spring Github Page**](Mocka%20Spring)       |
+| module            | version                                                                                             | Github Page                                   |
+|-------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------|
+| **Mocka Core**    | ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-core)     | [**Core Github Page**](Mocka%20Core.md)       |
+| **Mocka Spring**  | ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-spring)   | [**Spring Github Page**](Mocka%20Spring.md)   |
 
 
 ### Key Features
+- **ORM Entity Auto Generation** : Easily instantiate ORM-managed entities without manually assigning fields.
+- **Multi-ORM Support** : Automatically detects ORM frameworks (Hibernate, MyBatis) and scans entity classes to generate appropriate instances.
 - **Random Data Generation** : Supports basic types such as String, Number, and Date, as well as Email, Lorem Ipsum, Name, IP Address, and more.
 - **Regex Pattern Generation** : Supports generating strings that match the given regular expression patterns.
-- **Entity Auto Generation** : Easily instantiate ORM-managed entities without manually assigning fields.
-- **Multi-ORM Support** : Automatically detects ORM frameworks (Hibernate, MyBatis) and scans entity classes to generate appropriate instances.
 - **Entity Relationship Support** : Not only generates entities but also creates associated entities recursively.
 - **Extensibility** : Implement your own custom generators to support new data types seamlessly.
 - **Flexibility** : Map entity fields or entire classes to specific datasets or files for tailored instance generation.

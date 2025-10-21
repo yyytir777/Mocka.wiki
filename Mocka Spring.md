@@ -3,7 +3,7 @@
 ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-spring)
 
 The Spring Module provides the foundation of Mocka — 
-responsible for generating entity instances within the Spring Framework.
+responsible for generating ORM entity instances within the Spring Framework.
 
 
 ### Configuration (application.yaml)
@@ -14,13 +14,13 @@ Below is an example configuration:
 mocka:
   orm:
     orm-type: mybatis, hibernate # ORM types to enable (available multiple select)
-    association-size: 5 # number of elements to generate for collection associations
+    association-size: 5 # number of elements to generate for collection associations (default : 5)
 ```
 
-| Property Key	              | Type            | Description                                                                         |
-|----------------------------|-----------------|-------------------------------------------------------------------------------------|
-| mocka.orm.orm-type         | List<ORMType>   | Specifies which ORM(s) to use (HIBERNATE, MYBATIS)                                  |
-| mocka.orm.association-size | Integer  	      | Defines how many elements are generated for entity associations such as List<Child> |
+| Property Key	              | Type            | Description                                                                        |
+|----------------------------|-----------------|------------------------------------------------------------------------------------|
+| mocka.orm.orm-type         | List<ORMType>   | Specifies which ORM(s) to use (HIBERNATE, MYBATIS)                                 |
+| mocka.orm.association-size | Integer  	      | Defines how many elements are generated for entity collections such as List<Child> |
 
 
 ### EnableMocka
@@ -153,9 +153,14 @@ If you generate entity B with `GenerateType.ALL`, entities A, B, and C will all 
 
 ![GenerateType ALL.png](https://github.com/yyytir777/Mocka/wiki/images/GenerateType%20ALL.png)
 
+## How to Customize Generated Entity Field Values
+The `Mocka` library supports automatic generation of ORM entity instances.
+However, it initially had a limitation — all fields were randomly initialized.
+We recognized that developers might want more control over how each field is generated.
+To address this, `Mocka` provides annotations at both the class and field levels to customize generation.
+
 
 ### ValueSource
-When generating random entity instances, you may sometimes want specific fields to be initialized using predefined datasets instead of purely random values.
 The @ValueSource annotation allows you to assign such data sources at the field level by referencing a file or a registered generator.
 When an entity is instantiated, fields annotated with @ValueSource will be populated with values retrieved from the corresponding file or generator.
 ```java
@@ -203,7 +208,7 @@ The @FileSource annotation is used at the class level when you want to initializ
 rather than assigning datasets to individual fields.
 
 
-It supports various file formats including CSV, JSON, XML, YAML, and XLSX,
+It supports various file formats including `CSV`, `JSON`, `XML`, `YAML`, and `XLSX`,
 each capable of containing multiple records.
 
 ```java
@@ -269,7 +274,7 @@ since the mapped entity type is already known.
 
 #### XML
 Due to XML’s structural rules, a root tag and entity tags must be provided.
-The root tag must be named mocka, otherwise parsing will fail.
+The root tag must be named `mocka`, otherwise parsing will fail.
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <mocka>

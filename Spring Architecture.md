@@ -4,7 +4,9 @@ This page describe the Architecture of `Mocka` Spring.
 
 First, the following diagram illustrates the internal structure and relationships between key components, such as `SpringGeneratorFactory`, `ORMCreator`, `EntityInstanceCreator`, and so on.
 
-![Spring Architecture](/images/mocka%20spring%20architecture.png)
+<p align="center">
+    <img src="https://github.com/yyytir777/Mocka/wiki/images/mocka%20spring%20architecture.png" width="700"/>
+</p>
 
 In this architecture:
 - **Dashed lines** represent *inheritance or implementation* relationships.
@@ -43,10 +45,8 @@ public class ORMCreator {
 }
 ```
 
-- `ORMCreator` component detects the ORM framework associated with the entity to be generated  
-and delegates the creation process to the appropriate logic accordingly.  
-- Through this mechanism, Mocka enables **consistent entity instance generation**  
-even in projects that utilize **multiple ORM technologies** simultaneously.
+- `ORMCreator` component detects the ORM framework associated with the entity to be generated and delegates the creation process to the appropriate logic accordingly.  
+- Through this mechanism, Mocka enables **consistent entity instance generation** even in projects that utilize **multiple ORM technologies** simultaneously.
 
 
 ### ORMResolver
@@ -61,15 +61,11 @@ public interface ORMResolver {
 }
 ```
 
-- `ORMResolver` is responsible for the actual creation of entity instances.  
-It defines the contract for how entities should be generated within each ORM framework.
+- `ORMResolver` is responsible for the actual creation of entity instances. It defines the contract for how entities should be generated within each ORM framework.
 
-- The `load()` method internally invokes the `ORMLoader` to scan and load entity metadata,  
-ensuring that all entity classes managed by a specific ORM (e.g., Hibernate, MyBatis)  
-are properly detected before generation begins.
+- The `load()` method internally invokes the `ORMLoader` to scan and load entity metadata, ensuring that all entity classes managed by a specific ORM (e.g., Hibernate, MyBatis) are properly detected before generation begins.
 
-- Each ORM framework (such as `HibernateResolver` or `MyBatisResolver`) provides its own implementation of this interface,  
-allowing `Mocka` to generate entities consistently across different ORM environments.
+- Each ORM framework (such as `HibernateResolver` or `MyBatisResolver`) provides its own implementation of this interface, allowing `Mocka` to generate entities consistently across different ORM environments.
 
 ### ORMLoader
 ```java
@@ -80,8 +76,10 @@ public interface ORMLoader {
 ```
 
 - `ORMLoader` is responsible for the internal logic of scanning domain model.
-- When the application starts, the `ORMLoader` performs a scan based on the ORM framework specified in `application.yaml` (or the default ORM if not specified).  
-- It analyzes the detected entity classes and outputs logs summarizing the scan results.
+
+- When the application starts, the `ORMLoader` performs a scan based on the ORM framework specified in `application.yaml` (or the default ORM if not specified).
+
+- It analyzes the detected entity classes and outputs logs summarizing the scan results. The logs show how many entities or mappers were detected and how long the scan took, for example:
 
 ```text
 2025-10-21T17:23:59.218+09:00  INFO 10315 --- [           main] m.g.orm.hibernate.HibernateLoader        : Finished scanning entity classes in 7ms. Add 35 entities in SpringGeneratorFactory
@@ -95,6 +93,6 @@ public interface FieldValueGenerator {
 }
 ```
 
-- `FieldValueGenerator` is the component responsible for generating values for individual entity fields.  
-- It analyzes various attributes of the field — such as its data type, annotations, and metadata —  
-to determine and return an appropriate value for initialization during entity creation.
+- `FieldValueGenerator` is the component responsible for generating values for individual entity fields.
+
+- It analyzes various attributes of the field — such as its data type, annotations, and metadata — to determine and return an appropriate value for initialization during entity creation.

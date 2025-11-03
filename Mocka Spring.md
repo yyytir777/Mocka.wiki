@@ -343,3 +343,26 @@ Using these file formats, the entity can be fully mapped and instantiated.
 
 
 If the file contains fields that do not exist in the entity, they will simply be ignored during initialization.
+
+
+## How To integrate With JUnit
+
+### `@Mocka`
+- You can use the `@Mocka` annotation at the field level in a test class.
+- It must be used together with the `MockaExtension`.
+- To enable `@Mocka`, you must extend `MockaExtension`.
+
+```java
+@SpringBootTest
+@ExtendWith(MockaExtension.class)
+public class MockaTest {
+
+    @Mocka(GenerateType.CHILD)
+    Parent parent;
+
+    @Test
+    void assert_parent_is_not_null() {
+        assertThat(parent).isNotNull();
+    }
+}
+```

@@ -6,6 +6,3 @@
 - [[Architecture]]
   - [[Core Architecture]]
   - [[Spring Architecture]]
-- [[API Docs]]
-- [[Guides]]
-- [[Contributing]]

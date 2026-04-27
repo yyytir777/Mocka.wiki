@@ -1,13 +1,14 @@
-## Spring Module of Mocka
+## ORM Module of Mocka
 
-![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-spring)
+![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-orm)
 
-The Spring Module provides the foundation of Mocka — 
+The ORM Module provides the foundation of Mocka — 
 responsible for generating ORM entity instances within the Spring Framework.
+It supports **Hibernate** and **MyBatis** as ORM frameworks.
 
 
 ### Configuration (application.yaml)
-Mocka Spring can be configured through your Spring application’s application.yaml or application.properties file.
+Mocka ORM can be configured through your Spring application’s application.yaml or application.properties file.
 
 Below is an example configuration:
 ```yaml
@@ -354,7 +355,7 @@ If the file contains fields that do not exist in the entity, they will simply be
 
 ```java
 @SpringBootTest
-@ExtendWith(MockaExtension.class)
+@ExtendWith(MockaOrmExtension.class)
 public class MockaTest {
 
     @Mocka(GenerateType.CHILD)

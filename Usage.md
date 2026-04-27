@@ -1,48 +1,77 @@
 ## Import the Mocka Library 
 
 ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-core)
-![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-spring)
+![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-orm)
+![Maven Central Version](https://img.shields.io/maven-central/v/io.github.yyytir777/mocka-odm)
 
-This page explains how to use **Mocka** to your project.
+This page explains how to use **Mocka** in your project.
 You can use it with **Gradle** or **Maven**.
 
-Note that `mocka-spring` depends on `mocka-core`, so you must include both modules when using the Spring integration.
+Note that both `mocka-orm` and `mocka-odm` depend on `mocka-core`, so you must include both modules when using each integration.
 
 ### Maven
+
+#### ORM (Hibernate / MyBatis)
 ```xml
 <dependencies>
   <dependency>
     <groupId>io.github.yyytir777</groupId>
     <artifactId>mocka-core</artifactId>
-    <version>1.1.0</version>
+    <version>1.4.0</version>
   </dependency>
   <dependency>
     <groupId>io.github.yyytir777</groupId>
-    <artifactId>mocka-spring</artifactId>
-    <version>1.1.0</version>
+    <artifactId>mocka-orm</artifactId>
+    <version>1.4.0</version>
+  </dependency>
+</dependencies>
+```
+
+#### ODM (MongoDB)
+```xml
+<dependencies>
+  <dependency>
+    <groupId>io.github.yyytir777</groupId>
+    <artifactId>mocka-core</artifactId>
+    <version>1.4.0</version>
+  </dependency>
+  <dependency>
+    <groupId>io.github.yyytir777</groupId>
+    <artifactId>mocka-odm</artifactId>
+    <version>1.4.0</version>
   </dependency>
 </dependencies>
 ```
 
 ### Gradle
+
+#### ORM (Hibernate / MyBatis)
 ```groovy
 dependencies {
-    implementation "io.github.yyytir777:mocka-core:1.1.0"
-    implementation "io.github.yyytir777:mocka-spring:1.1.0"
+    implementation "io.github.yyytir777:mocka-core:1.4.0"
+    implementation "io.github.yyytir777:mocka-orm:1.4.0"
+}
+```
+
+#### ODM (MongoDB)
+```groovy
+dependencies {
+    implementation "io.github.yyytir777:mocka-core:1.4.0"
+    implementation "io.github.yyytir777:mocka-odm:1.4.0"
 }
 ```
 
 ### @EnableMocka
 After importing the library, you must add the annotation `@EnableMocka` to your Spring Configuration class.
-This annotation automatically configures the base package for scanning entity classes, enabling automatic entity instance generation.
+This annotation automatically configures the base package for scanning entity/document classes, enabling automatic instance generation.
 
 ```java
 @EnableMocka
 @SpringBootApplication
-public class MockaSpringApplication {
+public class MockaApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(MockaSpringApplication.class, args);
+        SpringApplication.run(MockaApplication.class, args);
     }
 }
 ```
@@ -51,7 +80,7 @@ public class MockaSpringApplication {
 All data is generated through the `get()` method of a `Generator`.
 Generators are registered and retrieved via the `GeneratorFactory`, ensuring consistent access to various data generators.
 
-It supports both common data generators (e.g., names, phone numbers, lorem ipsum text, emails) and ORM-related generators used in the Spring module.
+It supports both common data generators (e.g., names, phone numbers, lorem ipsum text, emails) and ORM/ODM-related generators used in each module.
 
 
 ### Common Data Generation
@@ -67,8 +96,7 @@ Below are the common data generators provided by default.
 | NetworkAddress | IPv4, IPv6, MAC, HOST, DOMAIN | "network_address" |
 | Date           | Date                          | "date"            |
 
-More build-in data generators will be added in future versions.
-
+More built-in data generators will be added in future versions.
 
 
 #### Supported SQL-Compatible Data Generation
@@ -91,76 +119,63 @@ You can generate random strings that match specific regular expression patterns 
 GeneratorFactory generatorFactory = new GeneratorFactory();
 RegexGenerator regexGenerator = generatorFactory.asRegex();
 String tel = regexGenerator.get("\\d{3}-\\d{4}-\\d{4}");
-Assertions.asserThat(tel).matches("\\d{3}-\\d{4}-\\d{4}");
+Assertions.assertThat(tel).matches("\\d{3}-\\d{4}-\\d{4}");
 ```
 
 ### File-Based Custom Generation
-You can also create and register you own file-based generators using `RegistrableGenerator`.
+You can also create and register your own file-based generators using `RegistrableGenerator`.
 ```java
 GeneratorFactory.putGenerator(new RegistrableGenerator<>("test", "test.txt", String.class));
 Generator<String> generator = GeneratorFactory.getGenerator("test");
 ```
 
-or equivalently:
-```java
-Registrable<String> registrable = new RegistrableGenerator<>("test", "test.txt", String.class);
-GeneratorFactory.putGenerator(registrable);
-Generator<String> generator = GeneratorFactory.getGenerator("test");
-```
-
 Additionally, all the built-in generators mentioned above can be accessed directly through instance methods in GeneratorFactory.
-Each generator can be obtained using an as~ prefixed method for convenience.
 
-For example:
 ```java
 GeneratorFactory generatorFactory = new GeneratorFactory();
-StringGenerator generator = generatorFactory.asString(); // returns StringGenerator
-EmailGenerator generator = generatorFactory.asEmail(); // returns EmailGenerator
-BigIntegerGenerator generator = generatorFactory.asBigInteger(); // returns BigIntegerGenerator
+StringGenerator generator = generatorFactory.asString();
+EmailGenerator generator = generatorFactory.asEmail();
+BigIntegerGenerator generator = generatorFactory.asBigInteger();
 ```
 
-This allows quick and type-safe access to the most commonly used generators without manually registering them.
+For a complete list of available generator methods, refer to the [Mocka Core](https://github.com/yyytir777/Mocka/wiki/Mocka-Core) documentation page.
 
-For a complete list of available generator methods, refer to the Mocka Core documentation page.
+## Generate Entity Instance In ORM Module
+All entity instances are generated using the `get()` method of the `EntityGenerator`.
+Mocka automatically detects the ORM framework (Hibernate or MyBatis) and performs the appropriate entity scanning.
 
-## Generate Entity Instance In Spring Module
-All entity instances are generated using the get() method of the EntityGenerator implementation.
-The core module provides generators for every data type supported by ORM frameworks.
-
-Mocka automatically detects the ORM framework (Hibernate or MyBatis)
-and performs the appropriate entity scanning.
-If you want to explicitly specify which ORM to use, configure it as follows:
 ```yaml
 mocka:
   orm:
     orm-type: hibernate
 ```
 
-You can also specify multiple ORMs:
+```java
+@Autowired
+EntityGeneratorFactory entityGeneratorFactory;
+
+Generator<Member> generator = entityGeneratorFactory.getGenerator(Member.class);
+Member member = generator.get();
+```
+
+For more details, see the [Mocka ORM](https://github.com/yyytir777/Mocka/wiki/Mocka-ORM) documentation page.
+
+## Generate Document Instance In ODM Module
+All document instances are generated using the `get()` method of the `DocumentGenerator`.
+Mocka automatically detects MongoDB document classes and registers generators for each.
+
 ```yaml
 mocka:
-  orm:
-    orm-type: hibernate, mybatis
+  odm:
+    odm-type: mongodb
 ```
 
-### Using EntityGenerator in Spring
-Entity generators are retrieved via the SpringGeneratorFactory,
-which is registered as a Spring bean. You can inject it into your own Spring beans or tests.
 ```java
-public class MockaTest {
+@Autowired
+DocumentGeneratorFactory documentGeneratorFactory;
 
-    @Autowired SpringGeneratorFactory springGeneratorFactory;
-
-    @Test
-    public void generates_entity_instance() {
-        Generator<Member> generator = springGeneratorFactory.getGenerator(Member.class);
-        Member member = generator.get();
-    }
-}
+DocumentGenerator<Member> generator = documentGeneratorFactory.getGenerator(Member.class);
+Member member = generator.get();
 ```
 
-If your entity class has no additional configuration,
-its fields will be automatically initialized with random data that matches their types.
-
-For generating entities with relationships, or for configuring class-level and field-level generators,
-see the Entity Instantiator Spring documentation page.
+For more details, see the [Mocka ODM](https://github.com/yyytir777/Mocka/wiki/Mocka-ODM) documentation page.
